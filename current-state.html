@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Current State &mdash; Brian LeBlanc Roofing</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1729;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 40px 24px;
+}
+.container { max-width: 1300px; width: 100%; margin: 0 auto; }
+
+/* Header */
+.header { text-align: center; margin-bottom: 48px; }
+.logo {
+  margin-bottom: 12px;
+}
+.logo .brand {
+  font-family: 'Pacifico', cursive;
+  font-size: 28px;
+  color: #ffffff;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.logo span {
+  color: #94a3b8;
+  font-weight: 400;
+  margin-left: 10px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.eyebrow {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.tagline {
+  font-size: 38px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin: 12px 0 16px;
+}
+.tagline em { color: #ef4444; font-style: normal; }
+.sub { font-size: 17px; color: #94a3b8; max-width: 780px; margin: 0 auto; line-height: 1.6; }
+
+/* Wanamaker quote */
+.quote {
+  max-width: 780px;
+  margin: 32px auto 0;
+  padding: 20px 28px;
+  border-left: 3px solid #ed895a;
+  background: rgba(237, 137, 90, 0.05);
+  text-align: left;
+  border-radius: 4px;
+}
+.quote p { font-size: 15px; color: #cbd5e1; font-style: italic; line-height: 1.6; }
+.quote cite { display: block; margin-top: 8px; font-size: 13px; color: #64748b; font-style: normal; }
+
+/* Chaos Flow Grid */
+.chaos {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin: 48px 0 0;
+}
+.col { display: flex; flex-direction: column; gap: 12px; }
+
+.col-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.node {
+  background: #1a2332;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+.node-icon { font-size: 20px; }
+.node-title { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+.node-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.node.warning { border-color: rgba(239, 68, 68, 0.4); background: linear-gradient(135deg, #1a2332, #2a1414); }
+.node.warning::after {
+  content: '?';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agency-card {
+  background: #1a2332;
+  border: 2px dashed rgba(237, 137, 90, 0.4);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.agency-card h4 { font-size: 13px; font-weight: 700; color: #ed895a; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.agency-card p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
+.agency-card .silo-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+}
+
+.capture-node {
+  background: linear-gradient(135deg, #1a2332, #1a2a3d);
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+.capture-node h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.capture-node p { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+.capture-node .flag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #fde047;
+  padding: 3px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+}
+
+.black-box {
+  background: linear-gradient(135deg, #1a1a1a, #0f1729);
+  border: 2px solid #ef4444;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.black-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(239, 68, 68, 0.03) 10px, rgba(239, 68, 68, 0.03) 20px);
+}
+.black-box h3 { font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px; letter-spacing: 1px; position: relative; }
+.black-box p { font-size: 11px; color: #fca5a5; line-height: 1.5; position: relative; }
+.black-box .bx-icon { font-size: 28px; margin-bottom: 8px; display: block; position: relative; }
+
+.arrow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 28px;
+}
+.arrow-v {
+  font-size: 18px;
+  color: #475569;
+  font-weight: 700;
+}
+.arrow-v.broken { color: #ef4444; position: relative; }
+.arrow-v.broken::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 8px;
+  background: repeating-linear-gradient(to bottom, #ef4444 0 3px, transparent 3px 6px);
+  margin: 4px auto 0;
+}
+
+/* Admin callout */
+.admin-row {
+  margin-top: 40px;
+  background: linear-gradient(135deg, #1a2332, #1a1f30);
+  border: 1px solid #334155;
+  border-left: 4px solid #fbbf24;
+  border-radius: 10px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.admin-row .admin-icon { font-size: 32px; }
+.admin-row .admin-text h4 { font-size: 14px; font-weight: 700; color: #fbbf24; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.admin-row .admin-text p { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+
+/* Problem Statement */
+.problem-stmt {
+  margin-top: 40px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(239, 68, 68, 0.02));
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 12px;
+  padding: 32px 36px;
+  text-align: center;
+}
+.problem-stmt h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.problem-stmt h3 em { color: #ef4444; font-style: normal; }
+.problem-stmt p { font-size: 15px; color: #cbd5e1; max-width: 760px; margin: 0 auto; line-height: 1.7; }
+
+/* Stat Row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.stat {
+  background: #1a2332;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+.stat-num { font-size: 26px; font-weight: 700; color: #ed895a; line-height: 1; }
+.stat-lbl { font-size: 11px; color: #94a3b8; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Bottom */
+.bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #1e293b;
+}
+.bottom p { font-size: 14px; color: #64748b; }
+.bottom strong { color: #ed895a; }
+
+@media (max-width: 900px) {
+  .chaos { grid-template-columns: 1fr; }
+  .arrow-col { padding-top: 0; transform: rotate(90deg); }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .tagline { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo"><span class="brand">Rivet</span><span>&bull; Current State Analysis</span></div>
+    <div class="eyebrow">Brian LeBlanc Roofing &mdash; Leominster, MA</div>
+    <div class="tagline">You&rsquo;re Spending on Marketing.<br>You <em>Can&rsquo;t See</em> What&rsquo;s Actually Working.</div>
+    <div class="sub">Multiple agencies. Multiple ad platforms. No single source of truth. Every month, money goes out &mdash; and nobody in the building can tell you which half of it produced revenue.</div>
+
+    <div class="quote">
+      <p>&ldquo;Half the money I spend on advertising is wasted; the trouble is I don&rsquo;t know which half.&rdquo;</p>
+      <cite>&mdash; John Wanamaker, 1890. Still true in 2026.</cite>
+    </div>
+  </div>
+
+  <!-- Chaos Grid -->
+  <div class="chaos">
+
+    <!-- COLUMN 1: Lead Sources -->
+    <div class="col">
+      <div class="col-label">Lead Sources</div>
+      <div class="node warning">
+        <span class="node-icon">&#128269;</span>
+        <div><div class="node-title">Google Ads</div><div class="node-sub">40 ads, multiple accounts</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#128241;</span>
+        <div><div class="node-title">Google LSA</div><div class="node-sub">Local Service Ads</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#11088;</span>
+        <div><div class="node-title">Yelp</div><div class="node-sub">Paid + organic</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#128202;</span>
+        <div><div class="node-title">Angi</div><div class="node-sub">Paid leads</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#128246;</span>
+        <div><div class="node-title">Meta Ads</div><div class="node-sub">Not currently running</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#127760;</span>
+        <div><div class="node-title">Organic / SEO</div><div class="node-sub">100+ pages, 10+ cities</div></div>
+      </div>
+      <div class="node warning">
+        <span class="node-icon">&#128172;</span>
+        <div><div class="node-title">Referrals / Direct</div><div class="node-sub">Word of mouth</div></div>
+      </div>
+    </div>
+
+    <!-- ARROW -->
+    <div class="arrow-col">
+      <div class="arrow-v broken">&rarr;</div>
+      <div style="font-size:10px; color:#ef4444; text-align:center; max-width:40px; line-height:1.3;">no<br>source<br>tag</div>
+    </div>
+
+    <!-- COLUMN 2: Silos -->
+    <div class="col">
+      <div class="col-label">Fragmented Ownership</div>
+
+      <div class="agency-card">
+        <h4>Marketing Agency</h4>
+        <p>Runs your Google Ads, manages paid media across 40 campaigns spanning multiple advertiser accounts</p>
+        <div class="silo-tag">Own spreadsheet &middot; Own dashboard</div>
+      </div>
+
+      <div class="agency-card">
+        <h4>SEO Agency</h4>
+        <p>Manages organic rankings, blog content, city-specific landing pages, link building</p>
+        <div class="silo-tag">Own reports &middot; Own KPIs</div>
+      </div>
+
+      <div class="agency-card">
+        <h4>Yelp / Angi / LSA</h4>
+        <p>Each platform reports its own leads, clicks, and calls in its own dashboard &mdash; no cross-platform view</p>
+        <div class="silo-tag">3 separate logins</div>
+      </div>
+
+      <div class="capture-node">
+        <h3>&#128232; GoHighLevel</h3>
+        <p>Captures leads &mdash; but source tags aren&rsquo;t consistent. Some leads tagged &ldquo;website.&rdquo; Some untagged. Some duplicated.</p>
+        <div class="flag">Half-wired</div>
+      </div>
+
+      <div class="capture-node">
+        <h3>&#128736; LEAP CRM</h3>
+        <p>Currently being implemented. Not yet connected to GHL or attribution data.</p>
+        <div class="flag">In progress</div>
+      </div>
+    </div>
+
+    <!-- ARROW -->
+    <div class="arrow-col">
+      <div class="arrow-v broken">&rarr;</div>
+      <div style="font-size:10px; color:#ef4444; text-align:center; max-width:40px; line-height:1.3;">no<br>revenue<br>link</div>
+    </div>
+
+    <!-- COLUMN 3: Black Box -->
+    <div class="col">
+      <div class="col-label">What You See</div>
+
+      <div class="black-box">
+        <span class="bx-icon">&#10067;</span>
+        <h3>Closed Jobs</h3>
+        <p>You know revenue closed. You can&rsquo;t tell which channel produced it.</p>
+      </div>
+
+      <div class="black-box">
+        <span class="bx-icon">&#128179;</span>
+        <h3>Total Marketing Spend</h3>
+        <p>You know what you paid. You can&rsquo;t tell which dollars worked.</p>
+      </div>
+
+      <div class="black-box">
+        <span class="bx-icon">&#128200;</span>
+        <h3>ROAS by Channel</h3>
+        <p>Unknown. No single report ties spend to signed contracts.</p>
+      </div>
+
+      <div class="black-box">
+        <span class="bx-icon">&#128222;</span>
+        <h3>Calls by Source</h3>
+        <p>Two customer-facing phone numbers. Neither tracked. Every call is a mystery.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Admin Callout -->
+  <div class="admin-row">
+    <div class="admin-icon">&#128104;&#8205;&#128187;</div>
+    <div class="admin-text">
+      <h4>Meanwhile &mdash; your admin is trying to reconcile it</h4>
+      <p>Pulling reports from 5+ platforms. Matching calls to CRM records manually. Guessing at source tags. Building a spreadsheet that&rsquo;s out of date the moment it&rsquo;s saved. And still can&rsquo;t answer the only question that matters: <strong>which channel closed which job?</strong></p>
+    </div>
+  </div>
+
+  <!-- Problem Statement -->
+  <div class="problem-stmt">
+    <h3>The Result: You&rsquo;re Scaling from $4.3M to $10M <em>Without a Financial Compass</em></h3>
+    <p>You&rsquo;re planning to move marketing spend from under 4% of revenue to 8%. That&rsquo;s the right move &mdash; but only if every dollar is measurable. Right now, every dollar is a guess. Before you turn the dial up, you need to know which half of the current spend is working. Otherwise you&rsquo;re doubling down on channels that might not be producing and starving the ones that are.</p>
+  </div>
+
+  <!-- Stat Row -->
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-num">40</div>
+      <div class="stat-lbl">Google Ads running<br>across multiple accounts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-lbl">Dedicated tracking<br>numbers by channel</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-lbl">Dashboards with<br>conflicting data</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">?</div>
+      <div class="stat-lbl">ROAS by channel<br>by campaign</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <p><strong>This is what Signal fixes.</strong> One attribution layer across every channel. One dashboard. Every dollar tied to a closed job &mdash; not a click, not a lead, a closed job.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
